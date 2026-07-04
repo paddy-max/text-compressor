@@ -1,0 +1,57 @@
+metrics_to_run:
+  - custom_response_quality
+  - compression_ratio
+
+custom_metrics:
+  - name: custom_response_quality
+    custom_function_file: metrics.py
+  - name: compression_ratio
+    custom_function: |
+      def evaluate(instance):
+          def _extract_text(obj):
+              if not obj:
+                  return ""
+              if isinstance(obj, str):
+                  return obj
+              if isinstance(obj, dict):
+                  parts = obj.get("parts") or []
+                  if parts:
+                      return "".join(p.get("text", "") for p in parts if isinstance(p, dict))
+                  if "response" in obj:
+                      return _extract_text(obj["response"])
+                  if "text" in obj:
+                      return obj["text"]
+              return str(obj)
+
+          prompt_text = _extract_text(instance.get("prompt"))
+          response_text = _extract_text(instance.get("response"))
+
+          original_text = prompt_text
+          if "Please compress the following text: " in prompt_text:
+              original_text = prompt_text.split("Please compress the following text: ", 1)[1]
+
+          orig_words = original_text.split()
+          resp_words = response_text.split()
+
+          if not orig_words:
+              return {"score": 1, "explanation": "Original text was empty"}
+
+          ratio = len(resp_words) / len(orig_words)
+
+          if ratio <= 0.4:
+              score = 5
+          elif ratio <= 0.5:
+              score = 4
+          elif ratio <= 0.6:
+              score = 3
+          elif ratio <= 0.8:
+              score = 2
+          else:
+              score = 1
+
+          return {"score": score, "explanation": f"Compression ratio is {ratio:.2f} ({len(resp_words)}/{len(orig_words)} words)"}
+  - name: agent_turn_count
+    custom_function: |
+      def evaluate(instance):
+          turns = (instance.get("agent_data") or {}).get("turns", [])
+          return {'score': len(turns)}

@@ -1,0 +1,67 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "corporate_jargon",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Please compress the following text: At this point in time, we are actively looking into initiating a comprehensive analysis of the existing system architectures in order to identify potential areas where we can optimize our overall system efficiency and reduce operational costs. We believe that by conducting this detailed audit, we will be able to pinpoint specific bottlenecks and streamline our operational workflows for better performance."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "We are auditing our system architectures to optimize efficiency, reduce costs, and streamline workflows."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "technical_explanation",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Please compress the following text: In order to ensure that database queries are executed in the most optimal and fast manner possible, it is highly recommended that developers create indexes on the columns that are frequently used in the WHERE clauses of their SQL statements. Indexes function in a manner that is similar to the index of a book, allowing the database engine to locate the requested data without having to perform a full scan of the entire database table, which can be extremely slow and resource-intensive."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Creating indexes on frequently queried columns speeds up database queries by allowing the engine to locate data without a full table scan."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "wordy_email",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Please compress the following text: Dear Team, I am writing this email to let you know that we have scheduled a meeting for tomorrow at 10:00 AM in the main conference room. The purpose of this meeting is to discuss the new project timeline and assign roles and responsibilities to everyone. It is very important that everyone attends this meeting so that we are all on the same page and can move forward efficiently. If you cannot make it, please let me know as soon as possible."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Team, meeting tomorrow at 10 AM in the main conference room to discuss project timeline and roles. Attendance is important. Notify me if you cannot attend."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
